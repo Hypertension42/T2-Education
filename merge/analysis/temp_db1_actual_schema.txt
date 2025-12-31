@@ -1,0 +1,22 @@
+                                                 List of relations
+ Schema |           Name            |   Type   |  Owner   | Persistence | Access method |    Size    | Description 
+--------+---------------------------+----------+----------+-------------+---------------+------------+-------------
+ public | agreements                | table    | postgres | permanent   | heap          | 64 kB      | 
+ public | ai_evaluations            | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | answers                   | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | knowledge_points          | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | migrations                | table    | postgres | permanent   | heap          | 16 kB      | 
+ public | migrations_id_seq         | sequence | postgres | permanent   |               | 8192 bytes | 
+ public | orders                    | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | points_accounts           | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | points_transactions       | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | question_import_batches   | table    | postgres | permanent   | heap          | 16 kB      | 
+ public | question_import_items     | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | question_knowledge_points | table    | postgres | permanent   | heap          | 0 bytes    | 
+ public | questions                 | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | subjects                  | table    | postgres | permanent   | heap          | 8192 bytes | 
+ public | user_agreement_signatures | table    | postgres | permanent   | heap          | 16 kB      | 
+ public | users                     | table    | postgres | permanent   | heap          | 16 kB      | 
+ public | wrong_questions           | table    | postgres | permanent   | heap          | 0 bytes    | 
+(17 rows)
+

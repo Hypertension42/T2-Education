@@ -1,0 +1,29 @@
+        table_name         |    column_name     |   foreign_table_name    | foreign_column_name 
+---------------------------+--------------------+-------------------------+---------------------
+ ai_evaluations            | user_id            | users                   | id
+ answers                   | question_id        | questions               | id
+ answers                   | user_id            | users                   | id
+ knowledge_points          | parent_id          | knowledge_points        | id
+ knowledge_points          | subject_id         | subjects                | id
+ orders                    | user_id            | users                   | id
+ payment_notifications     | order_id           | payment_orders          | id
+ payment_orders            | package_id         | points_packages         | id
+ payment_orders            | user_id            | users                   | id
+ payment_refunds           | operator_id        | users                   | id
+ payment_refunds           | order_id           | payment_orders          | id
+ points_accounts           | user_id            | users                   | id
+ points_transactions       | user_id            | users                   | id
+ question_import_batches   | admin_id           | users                   | id
+ question_import_batches   | subject_id         | subjects                | id
+ question_import_items     | batch_id           | question_import_batches | id
+ question_import_items     | question_id        | questions               | id
+ question_knowledge_points | knowledge_point_id | knowledge_points        | id
+ question_knowledge_points | question_id        | questions               | id
+ questions                 | subject_id         | subjects                | id
+ user_agreement_signatures | agreement_id       | agreements              | id
+ user_agreement_signatures | related_order_id   | orders                  | id
+ user_agreement_signatures | user_id            | users                   | id
+ wrong_questions           | question_id        | questions               | id
+ wrong_questions           | user_id            | users                   | id
+(25 rows)
+

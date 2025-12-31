@@ -1,0 +1,21 @@
+{
+  "name": "migration-tools",
+  "version": "1.0.0",
+  "description": "TypeORM Migration 多分支合并工具包",
+  "scripts": {
+    "collect": "./scripts/collect-migrations.sh",
+    "analyze": "node scripts/analyze-migrations.js",
+    "fix": "node scripts/fix-migration-conflicts.js",
+    "merge": "node scripts/merge-migrations.js",
+    "all": "npm run collect && npm run analyze && npm run merge"
+  },
+  "keywords": [
+    "typeorm",
+    "migration",
+    "merge",
+    "conflict",
+    "database"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

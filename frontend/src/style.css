@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/* 根据 temp-前端规范.md 配置主题变量 */
+@theme {
+  /* 主色调 */
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-primary-pressed: #1D4ED8;
+
+  /* 功能色 */
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+  --color-info: #8B5CF6;
+
+  /* 中性色 */
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-text-disabled: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-bg-page: #F9FAFB;
+  --color-bg-card: #FFFFFF;
+}
+
+/* 基础样式重置 */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  min-height: 100vh;
+}

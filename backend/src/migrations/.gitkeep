@@ -1,0 +1,4 @@
+// 数据库迁移文件目录
+// 使用 npm run migration:generate -- src/migrations/MigrationName 生成迁移
+// 使用 npm run migration:run 运行迁移
+// 使用 npm run migration:revert 回滚迁移

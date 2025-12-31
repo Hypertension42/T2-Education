@@ -1,0 +1,424 @@
+CREATE TABLE public.agreements (    id uuid NOT NULL,
+    code varchar(50) NOT NULL,
+    title varchar(200) NOT NULL,
+    content text NOT NULL,
+    version varchar(20) NOT NULL,
+    is_required boolean NOT NULL DEFAULT true,
+    is_active boolean NOT NULL DEFAULT false,
+    published_at timestamp,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for agreements
+--
+
+ALTER TABLE ONLY public.agreements ADD CONSTRAINT PK_agreements PRIMARY KEY (id);
+
+
+--
+-- Indexes for agreements
+--
+
+CREATE UNIQUE INDEX "PK_agreements" ON public.agreements USING btree (id);
+CREATE UNIQUE INDEX "IDX_agreements_code_version" ON public.agreements USING btree (code, version);
+CREATE INDEX "IDX_agreements_code_active" ON public.agreements USING btree (code, is_active);
+
+
+--
+-- Data for agreements (3 rows)
+--
+
+INSERT INTO public.agreements (id, code, title, content, version, is_required, is_active, published_at, created_at, updated_at, deleted_at) VALUES ('019ad48f-dcab-7170-a3a6-192cf99b30ae', 'user_service', '用户服务协议', '<h2>T2 Education 用户服务协议</h2>
+<p><strong>版本号：</strong>1.0.0</p>
+<p><strong>生效日期：</strong>2024年1月1日</p>
+<p><strong>更新日期：</strong>2024年1月1日</p>
+
+<hr/>
+
+<h3>导言</h3>
+<p>欢迎您使用 T2 Education 医学在职考研在线学习平台（以下简称"本平台"或"我们"）。在您注册成为本平台用户之前，请您仔细阅读本《用户服务协议》（以下简称"本协议"）的全部内容。<strong>如果您不同意本协议的任何条款，请您立即停止注册及使用本平台服务。</strong></p>
+<p>本协议是您与 T2 Education 之间关于使用本平台各项服务的法律协议。点击"同意"或以其他方式确认接受本协议，即表示您已充分阅读、理解并同意接受本协议的全部内容。</p>
+
+<h3>第一条 定义与解释</h3>
+<p><strong>1.1 "本平台"</strong>指 T2 Education 医学在职考研在线学习平台，包括但不限于网站（域名为 t2education.com）及相关移动应用程序。</p>
+<p><strong>1.2 "用户"</strong>指注册、登录、使用本平台服务的个人，包括学员用户和访客用户。</p>
+<p><strong>1.3 "服务"</strong>指本平台向用户提供的各项在线教育服务，包括但不限于题库练习、错题管理、AI智能评估、学习数据分析等功能。</p>
+<p><strong>1.4 "积分"</strong>指用户在本平台购买的虚拟权益凭证，用于解锁和使用平台付费功能。</p>
+<p><strong>1.5 "内容"</strong>指本平台提供的所有题目、解析、学习资料、视频、音频、图片、文字等信息。</p>
+--
+CREATE TABLE public.ai_evaluations (    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    weak_points jsonb,
+    suggestions text,
+    points_cost integer NOT NULL DEFAULT 10,
+    completed_at timestamp,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for ai_evaluations
+--
+
+ALTER TABLE ONLY public.ai_evaluations ADD CONSTRAINT PK_ai_evaluations PRIMARY KEY (id);
+
+
+--
+-- Indexes for ai_evaluations
+--
+
+CREATE UNIQUE INDEX "PK_ai_evaluations" ON public.ai_evaluations USING btree (id);
+CREATE INDEX "IDX_ai_evaluations_user_created" ON public.ai_evaluations USING btree (user_id, created_at);
+
+
+--
+-- Table structure for answers
+--
+
+CREATE TABLE public.answers (    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    question_id uuid NOT NULL,
+    user_answer jsonb NOT NULL,
+    is_correct boolean NOT NULL,
+    time_spent integer,
+    points_cost integer NOT NULL DEFAULT 1,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for answers
+--
+
+ALTER TABLE ONLY public.answers ADD CONSTRAINT PK_answers PRIMARY KEY (id);
+
+
+--
+-- Indexes for answers
+--
+
+CREATE UNIQUE INDEX "PK_answers" ON public.answers USING btree (id);
+CREATE INDEX "IDX_answers_user_question" ON public.answers USING btree (user_id, question_id);
+
+
+--
+-- Table structure for orders
+--
+
+CREATE TABLE public.orders (    id uuid NOT NULL,
+    order_no varchar(32) NOT NULL,
+    user_id uuid NOT NULL,
+    amount numeric NOT NULL,
+    points integer NOT NULL,
+    transaction_no varchar(64),
+    paid_at timestamp,
+    cancelled_at timestamp,
+    refunded_at timestamp,
+    remark text,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for orders
+--
+
+ALTER TABLE ONLY public.orders ADD CONSTRAINT PK_orders PRIMARY KEY (id);
+
+
+--
+-- Indexes for orders
+--
+
+CREATE UNIQUE INDEX "PK_orders" ON public.orders USING btree (id);
+CREATE UNIQUE INDEX "UQ_orders_order_no" ON public.orders USING btree (order_no);
+CREATE INDEX "IDX_orders_user_created" ON public.orders USING btree (user_id, created_at);
+CREATE UNIQUE INDEX "IDX_orders_order_no" ON public.orders USING btree (order_no);
+
+
+--
+-- Table structure for points_accounts
+--
+
+CREATE TABLE public.points_accounts (    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    balance integer NOT NULL DEFAULT 0,
+    total_earned integer NOT NULL DEFAULT 0,
+    total_spent integer NOT NULL DEFAULT 0,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for points_accounts
+--
+
+ALTER TABLE ONLY public.points_accounts ADD CONSTRAINT PK_points_accounts PRIMARY KEY (id);
+
+
+--
+-- Indexes for points_accounts
+--
+
+CREATE UNIQUE INDEX "PK_points_accounts" ON public.points_accounts USING btree (id);
+CREATE UNIQUE INDEX "UQ_points_accounts_user" ON public.points_accounts USING btree (user_id);
+CREATE INDEX "IDX_points_accounts_user" ON public.points_accounts USING btree (user_id);
+
+
+--
+-- Data for points_accounts (1 rows)
+--
+
+INSERT INTO public.points_accounts (id, user_id, balance, total_earned, total_spent, created_at, updated_at, deleted_at) VALUES ('019ad3e3-0980-7662-9a05-0c444cb8a601', '019ad3e3-094e-77c2-95c2-64fdd42b51d4', 100, 100, 0, '2025-11-30T08:31:03.039Z', '2025-11-30T08:31:03.039Z', NULL);
+
+
+--
+-- Table structure for points_transactions
+--
+
+CREATE TABLE public.points_transactions (    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    amount integer NOT NULL,
+    balance integer NOT NULL,
+    description text,
+    related_id uuid,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for points_transactions
+--
+
+ALTER TABLE ONLY public.points_transactions ADD CONSTRAINT PK_points_transactions PRIMARY KEY (id);
+
+
+--
+-- Indexes for points_transactions
+--
+
+CREATE UNIQUE INDEX "PK_points_transactions" ON public.points_transactions USING btree (id);
+CREATE INDEX "IDX_points_transactions_user_created" ON public.points_transactions USING btree (user_id, created_at);
+
+
+--
+-- Data for points_transactions (1 rows)
+--
+
+INSERT INTO public.points_transactions (id, user_id, type, amount, balance, status, description, related_id, created_at, updated_at, deleted_at) VALUES ('019ad3e3-0982-73b3-99a1-6ac9a497a363', '019ad3e3-094e-77c2-95c2-64fdd42b51d4', 'admin_adjust', 100, 100, 'success', '注册赠送积分', NULL, '2025-11-30T08:31:03.039Z', '2025-11-30T08:31:03.039Z', NULL);
+
+
+--
+-- Table structure for questions
+--
+
+CREATE TABLE public.questions (    id uuid NOT NULL,
+    subject_id uuid NOT NULL,
+    content text NOT NULL,
+    options jsonb NOT NULL,
+    answer jsonb NOT NULL,
+    explanation text,
+    answer_count integer NOT NULL DEFAULT 0,
+    correct_count integer NOT NULL DEFAULT 0,
+    source_file varchar(500),
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for questions
+--
+
+ALTER TABLE ONLY public.questions ADD CONSTRAINT PK_questions PRIMARY KEY (id);
+
+
+--
+-- Indexes for questions
+--
+
+CREATE UNIQUE INDEX "PK_questions" ON public.questions USING btree (id);
+CREATE INDEX "IDX_questions_subject_id" ON public.questions USING btree (subject_id);
+
+
+--
+-- Table structure for subjects
+--
+
+CREATE TABLE public.subjects (    id uuid NOT NULL,
+    name varchar(100) NOT NULL,
+    description text,
+    question_count integer NOT NULL DEFAULT 0,
+    is_active boolean NOT NULL DEFAULT true,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for subjects
+--
+
+ALTER TABLE ONLY public.subjects ADD CONSTRAINT PK_subjects PRIMARY KEY (id);
+
+
+--
+-- Indexes for subjects
+--
+
+CREATE UNIQUE INDEX "PK_subjects" ON public.subjects USING btree (id);
+CREATE UNIQUE INDEX "UQ_subjects_name" ON public.subjects USING btree (name);
+CREATE INDEX "IDX_subjects_name" ON public.subjects USING btree (name);
+
+
+--
+-- Table structure for user_agreement_signatures
+--
+
+CREATE TABLE public.user_agreement_signatures (    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    agreement_id uuid NOT NULL,
+    signature_type varchar(20) NOT NULL,
+    related_order_id uuid,
+    ip_address varchar(45),
+    user_agent varchar(500),
+    signed_at timestamp NOT NULL DEFAULT now(),
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for user_agreement_signatures
+--
+
+ALTER TABLE ONLY public.user_agreement_signatures ADD CONSTRAINT PK_user_agreement_signatures PRIMARY KEY (id);
+
+
+--
+-- Indexes for user_agreement_signatures
+--
+
+CREATE UNIQUE INDEX "PK_user_agreement_signatures" ON public.user_agreement_signatures USING btree (id);
+CREATE INDEX "IDX_signatures_user_agreement" ON public.user_agreement_signatures USING btree (user_id, agreement_id);
+CREATE INDEX "IDX_signatures_user_type" ON public.user_agreement_signatures USING btree (user_id, signature_type);
+
+
+--
+-- Data for user_agreement_signatures (2 rows)
+--
+
+INSERT INTO public.user_agreement_signatures (id, user_id, agreement_id, signature_type, related_order_id, ip_address, user_agent, signed_at, created_at, updated_at, deleted_at) VALUES ('019ad491-4834-72c3-bedc-46260609d73d', '019ad3e3-094e-77c2-95c2-64fdd42b51d4', '019ad48f-dcab-7170-a3a6-192cf99b30ae', 'registration', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36', '2025-11-30T11:41:22.356Z', '2025-11-30T11:41:22.356Z', '2025-11-30T11:41:22.356Z', NULL);
+INSERT INTO public.user_agreement_signatures (id, user_id, agreement_id, signature_type, related_order_id, ip_address, user_agent, signed_at, created_at, updated_at, deleted_at) VALUES ('019ad491-4834-72c3-bedc-4a29285be3a3', '019ad3e3-094e-77c2-95c2-64fdd42b51d4', '019ad48f-dcba-776c-96ae-151ce795c7a5', 'registration', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36', '2025-11-30T11:41:22.356Z', '2025-11-30T11:41:22.356Z', '2025-11-30T11:41:22.356Z', NULL);
+
+
+--
+-- Table structure for users
+--
+
+CREATE TABLE public.users (    id uuid NOT NULL,
+    username varchar(50) NOT NULL,
+    email varchar(100) NOT NULL,
+    full_name varchar(100),
+    avatar varchar(500),
+    last_login_at timestamp,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for users
+--
+
+ALTER TABLE ONLY public.users ADD CONSTRAINT PK_users PRIMARY KEY (id);
+
+
+--
+-- Indexes for users
+--
+
+CREATE UNIQUE INDEX "PK_users" ON public.users USING btree (id);
+CREATE UNIQUE INDEX "UQ_users_username" ON public.users USING btree (username);
+CREATE UNIQUE INDEX "UQ_users_email" ON public.users USING btree (email);
+CREATE INDEX "IDX_users_username" ON public.users USING btree (username);
+CREATE INDEX "IDX_users_email" ON public.users USING btree (email);
+
+
+--
+-- Data for users (1 rows)
+--
+
+INSERT INTO public.users (id, username, email, password, role, status, full_name, avatar, last_login_at, created_at, updated_at, deleted_at) VALUES ('019ad3e3-094e-77c2-95c2-64fdd42b51d4', 'zjh', '123456789098@163.com', '$2b$10$eNRSUp0Wu7OIAe4FGn7vl.3SPzBkQS.CPD1.wpbERujwwhgF0Y0XC', 'student', 'active', NULL, NULL, '2025-12-03T11:32:15.623Z', '2025-11-30T08:31:03.039Z', '2025-12-03T11:32:15.626Z', NULL);
+
+
+--
+-- Table structure for wrong_questions
+--
+
+CREATE TABLE public.wrong_questions (    id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    question_id uuid NOT NULL,
+    wrong_count integer NOT NULL DEFAULT 1,
+    last_wrong_at timestamp NOT NULL DEFAULT now(),
+    is_mastered boolean NOT NULL DEFAULT false,
+    created_at timestamp NOT NULL DEFAULT now(),
+    updated_at timestamp NOT NULL DEFAULT now(),
+    deleted_at timestamp
+);
+
+
+--
+-- Primary key for wrong_questions
+--
+
+ALTER TABLE ONLY public.wrong_questions ADD CONSTRAINT PK_wrong_questions PRIMARY KEY (id);
+
+
+--
+-- Indexes for wrong_questions
+--
+
+CREATE UNIQUE INDEX "PK_wrong_questions" ON public.wrong_questions USING btree (id);
+CREATE UNIQUE INDEX "UQ_wrong_questions_user_question" ON public.wrong_questions USING btree (user_id, question_id);
+CREATE INDEX "IDX_wrong_questions_user" ON public.wrong_questions USING btree (user_id);
+
+
+--
+-- Foreign key constraints
+--
+
+ALTER TABLE ONLY public.ai_evaluations ADD CONSTRAINT FK_ai_evaluations_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.answers ADD CONSTRAINT FK_answers_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.answers ADD CONSTRAINT FK_answers_question FOREIGN KEY (question_id) REFERENCES public.questions (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.orders ADD CONSTRAINT FK_orders_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE RESTRICT;
+ALTER TABLE ONLY public.points_accounts ADD CONSTRAINT FK_points_accounts_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.points_transactions ADD CONSTRAINT FK_points_transactions_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.questions ADD CONSTRAINT FK_questions_subject FOREIGN KEY (subject_id) REFERENCES public.subjects (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.user_agreement_signatures ADD CONSTRAINT FK_signatures_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.user_agreement_signatures ADD CONSTRAINT FK_signatures_agreement FOREIGN KEY (agreement_id) REFERENCES public.agreements (id) ON DELETE RESTRICT;
+ALTER TABLE ONLY public.user_agreement_signatures ADD CONSTRAINT FK_signatures_order FOREIGN KEY (related_order_id) REFERENCES public.orders (id) ON DELETE SET NULL;
+ALTER TABLE ONLY public.wrong_questions ADD CONSTRAINT FK_wrong_questions_question FOREIGN KEY (question_id) REFERENCES public.questions (id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.wrong_questions ADD CONSTRAINT FK_wrong_questions_user FOREIGN KEY (user_id) REFERENCES public.users (id) ON DELETE CASCADE;
+
+--
+-- PostgreSQL database dump complete
+--
